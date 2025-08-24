@@ -18,10 +18,6 @@ def about():
 def contact():
     return render_template("contact.html")
 
-@bp.route("/certifications")
-def certifications():
-    return render_template("certifications.html")
-
 @bp.route("/projects")
 def projects():
     return render_template("projects.html")
