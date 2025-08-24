@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Luke Gumbleton | Azure Portfolio{% endblock %}
+
+{% block content %}
+    <h1>Welcome to my Azure Portfolio</h1>
+    <p>This site showcases my certifications, skills, projects, and more.</p>
+
+    <h2 class="mt-4">Azure Certifications</h2>
+    <div class="row">
+        {% for cert in certifications %}
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100">
+                {% if cert.BadgeUrl %}
+                <img src="{{ url_for('static', filename=cert.BadgeUrl) }}" 
+                     class="card-img-top p-3"
+                     alt="{{ cert.Code }} Badge" />
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ cert.Title }}</h5>
+                    <p class="card-text">Code: {{ cert.Code }}</p>
+                    <p class="card-text">
+                        <small class="text-muted">Achieved: {{ cert.DateAchieved.strftime('%d/%m/%Y') }}</small>
+                    </p>
+                    {% if cert.Link %}
+                    <a href="{{ cert.Link }}" target="_blank" class="btn btn-primary mt-2">View Certification</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}
